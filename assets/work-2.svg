@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#000000"/>
+  <rect x="80" y="40" width="480" height="400" fill="#1C2B4A"/>
+  <text x="120" y="120" font-family="Georgia, serif" font-size="72" fill="#FFFFFF" font-style="italic">N</text>
+  <text x="120" y="200" font-family="Georgia, serif" font-size="28" fill="#B8C4D4" letter-spacing="6">OCTURNE</text>
+  <rect x="120" y="230" width="200" height="2" fill="#005C99"/>
+  <rect x="120" y="260" width="400" height="120" fill="#1A1A1A" opacity="0.5"/>
+  <text x="140" y="300" font-family="sans-serif" font-size="10" fill="#8A9BB5" letter-spacing="2">FASHION QUARTERLY — VOL. IV</text>
+  <text x="140" y="330" font-family="sans-serif" font-size="9" fill="#8A9BB5">Editorial design &amp; art direction</text>
+  <circle cx="480" cy="380" r="30" stroke="#005C99" stroke-width="1" fill="none"/>
+</svg>

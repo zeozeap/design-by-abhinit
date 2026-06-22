@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#1A1A1A"/>
+  <rect x="60" y="80" width="520" height="280" fill="#1C2B4A"/>
+  <path d="M120 360 L320 120 L520 360 Z" stroke="#005C99" stroke-width="2" fill="none"/>
+  <text x="320" y="400" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#FFFFFF" letter-spacing="14">ATLAS</text>
+</svg>

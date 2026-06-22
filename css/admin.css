@@ -1,0 +1,403 @@
+/* ============================================
+   Design With Abhinit — Admin Panel
+   ============================================ */
+
+:root {
+  --admin-bg: #0b0f18;
+  --admin-panel: rgba(20, 28, 44, 0.85);
+  --admin-border: rgba(0, 92, 153, 0.25);
+  --admin-accent: var(--royal-light);
+}
+
+.admin-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(0, 92, 153, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 119, 194, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #05070a 0%, #0b0f18 100%);
+  pointer-events: none;
+}
+
+/* ---- Password Gate ---- */
+.password-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 7, 10, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.password-box {
+  width: min(380px, 90vw);
+  padding: 2.5rem 2rem;
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  text-align: center;
+  contain: layout style;
+}
+
+.password-icon {
+  font-size: 2rem;
+  color: var(--royal-light);
+  margin-bottom: 1rem;
+}
+
+.password-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.password-box p {
+  font-size: 0.85rem;
+  color: var(--grey-muted);
+  margin-bottom: 1.5rem;
+}
+
+.password-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(28, 43, 74, 0.4);
+  border: 1px solid rgba(0, 92, 153, 0.3);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-align: center;
+  letter-spacing: 0.15em;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  margin-bottom: 1rem;
+}
+
+.password-input:focus {
+  border-color: var(--royal-light);
+  box-shadow: 0 0 0 3px rgba(0, 92, 153, 0.15);
+}
+
+.password-box .btn {
+  width: 100%;
+}
+
+.password-error {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin-top: 0.75rem;
+  min-height: 1.2em;
+}
+
+.admin-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 1rem 0;
+  background: rgba(11, 15, 26, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-nav-inner {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.admin-logo-accent {
+  color: var(--royal-light);
+  font-style: italic;
+}
+
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--grey-light);
+  transition: color 0.3s;
+}
+
+.admin-back:hover {
+  color: var(--white);
+}
+
+.admin-main {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0 4rem;
+}
+
+.admin-container {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-panel {
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+}
+
+.admin-panel-full {
+  grid-column: 1 / -1;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--admin-border);
+  background: rgba(0, 92, 153, 0.06);
+}
+
+.panel-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.panel-header h2 i {
+  color: var(--royal-light);
+  font-size: 0.9rem;
+}
+
+.panel-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 420px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.admin-list-item {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.admin-list-item:hover {
+  background: rgba(0, 92, 153, 0.08);
+  border-color: rgba(0, 92, 153, 0.25);
+}
+
+.admin-list-item .item-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--black-soft);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-list-item .item-title {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.admin-list-item .item-meta {
+  font-size: 0.75rem;
+  color: var(--grey-muted);
+  margin-top: 0.15rem;
+}
+
+.admin-list-item .item-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.admin-list-item .item-actions button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--admin-border);
+  background: rgba(28, 43, 74, 0.4);
+  color: var(--grey-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-list-item .item-actions button:hover {
+  background: rgba(0, 92, 153, 0.3);
+  color: var(--white);
+  border-color: var(--royal-light);
+}
+
+.admin-list-item .item-actions button.danger:hover {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: #dc2626;
+  color: #fca5a5;
+}
+
+.admin-form {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.admin-form h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.form-row {
+  margin-bottom: 0.9rem;
+}
+
+.form-row label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-muted);
+  margin-bottom: 0.35rem;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: rgba(28, 43, 74, 0.35);
+  border: 1px solid rgba(0, 92, 153, 0.3);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  border-color: var(--royal-light);
+  box-shadow: 0 0 0 3px rgba(0, 92, 153, 0.15);
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: rgba(28, 43, 74, 0.5);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--grey-light);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tool-btn:hover {
+  background: rgba(0, 92, 153, 0.3);
+  border-color: var(--royal-light);
+  color: var(--white);
+}
+
+.tool-btn-danger {
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.tool-btn-danger:hover {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: #dc2626;
+  color: #fca5a5;
+}
+
+.admin-preview {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--grey-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+.admin-list::-webkit-scrollbar,
+.admin-preview::-webkit-scrollbar {
+  width: 6px;
+}
+.admin-list::-webkit-scrollbar-track,
+.admin-preview::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-list::-webkit-scrollbar-thumb,
+.admin-preview::-webkit-scrollbar-thumb {
+  background: rgba(0, 92, 153, 0.3);
+  border-radius: 3px;
+}

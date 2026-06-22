@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Design With Abhinit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-bg" aria-hidden="true"></div>
+
+  <!-- Password Gate -->
+  <div class="password-gate" id="passwordGate">
+    <div class="password-box">
+      <div class="password-icon"><i class="fa-solid fa-lock"></i></div>
+      <h2>Admin Access</h2>
+      <p>Enter password to continue</p>
+      <form id="passwordForm" autocomplete="off">
+        <input type="password" id="passwordInput" placeholder="Password" class="password-input">
+        <button type="submit" class="btn btn-primary">Unlock</button>
+      </form>
+      <p class="password-error" id="passwordError"></p>
+    </div>
+  </div>
+
+  <nav class="admin-nav" id="adminNav" style="display:none">
+    <div class="admin-nav-inner">
+      <h1 class="admin-logo">Abhinit <span class="admin-logo-accent">Admin</span></h1>
+      <a href="index.html" class="admin-back"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
+    </div>
+  </nav>
+
+  <main class="admin-main" id="adminMain" style="display:none">
+    <div class="admin-container">
+      <div class="admin-grid">
+        <!-- Portfolio Manager -->
+        <section class="admin-panel">
+          <div class="panel-header">
+            <h2><i class="fa-solid fa-layer-group"></i> Portfolio Cards</h2>
+            <button class="btn btn-primary" id="addCardBtn"><i class="fa-solid fa-plus"></i> Add Card</button>
+          </div>
+          <div class="panel-body">
+            <div id="cardsList" class="admin-list"></div>
+            <div id="cardForm" class="admin-form" style="display:none">
+              <h3 id="cardFormTitle">New Card</h3>
+              <input type="hidden" id="cardId">
+              <div class="form-row">
+                <label>Title</label>
+                <input type="text" id="cardTitle" placeholder="e.g. Meridian">
+              </div>
+              <div class="form-row">
+                <label>Category</label>
+                <input type="text" id="cardCategory" placeholder="e.g. Brand Identity">
+              </div>
+              <div class="form-row">
+                <label>Year</label>
+                <input type="text" id="cardYear" placeholder="e.g. 2025">
+              </div>
+              <div class="form-row">
+                <label>Description</label>
+                <textarea id="cardDesc" rows="3" placeholder="Short description for back of card..."></textarea>
+              </div>
+              <div class="form-row">
+                <label>Images (comma-separated paths)</label>
+                <input type="text" id="cardImages" placeholder="assets/work-1.svg, assets/work-4.svg">
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="saveCardBtn"><i class="fa-solid fa-check"></i> Save</button>
+                <button class="btn btn-outline" id="cancelCardBtn">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Carousel Manager -->
+        <section class="admin-panel">
+          <div class="panel-header">
+            <h2><i class="fa-solid fa-images"></i> Carousel Items</h2>
+            <button class="btn btn-primary" id="addCarouselBtn"><i class="fa-solid fa-plus"></i> Add Item</button>
+          </div>
+          <div class="panel-body">
+            <div id="carouselList" class="admin-list"></div>
+            <div id="carouselForm" class="admin-form" style="display:none">
+              <h3 id="carouselFormTitle">New Carousel Item</h3>
+              <input type="hidden" id="carouselId">
+              <div class="form-row">
+                <label>Title</label>
+                <input type="text" id="carouselTitle" placeholder="e.g. Lumina">
+              </div>
+              <div class="form-row">
+                <label>Category</label>
+                <input type="text" id="carouselCategory" placeholder="e.g. Print">
+              </div>
+              <div class="form-row">
+                <label>Image Path</label>
+                <input type="text" id="carouselImage" placeholder="assets/work-7.svg">
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="saveCarouselBtn"><i class="fa-solid fa-check"></i> Save</button>
+                <button class="btn btn-outline" id="cancelCarouselBtn">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Tools -->
+        <section class="admin-panel admin-panel-full">
+          <div class="panel-header">
+            <h2><i class="fa-solid fa-database"></i> Data Tools</h2>
+          </div>
+          <div class="panel-body">
+            <div class="tool-grid">
+              <button class="tool-btn" id="exportBtn"><i class="fa-solid fa-download"></i> Export JSON</button>
+              <button class="tool-btn" id="importBtn"><i class="fa-solid fa-upload"></i> Import JSON</button>
+              <input type="file" id="importFile" accept=".json" style="display:none">
+              <button class="tool-btn tool-btn-danger" id="resetBtn"><i class="fa-solid fa-trash"></i> Reset to Defaults</button>
+            </div>
+            <pre class="admin-preview" id="dataPreview"></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

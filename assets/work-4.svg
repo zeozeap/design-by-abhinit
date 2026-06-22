@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" fill="#000000"/>
+  <polygon points="320,60 580,420 60,420" fill="#1C2B4A" opacity="0.7"/>
+  <line x1="60" y1="420" x2="580" y2="420" stroke="#005C99" stroke-width="2"/>
+  <text x="320" y="300" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF" letter-spacing="16">V</text>
+  <text x="320" y="380" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#005C99" letter-spacing="10">VANGUARD</text>
+  <rect x="180" y="400" width="280" height="40" fill="#1A1A1A"/>
+  <text x="320" y="425" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8A9BB5" letter-spacing="3">AUTOMOTIVE LAUNCH CAMPAIGN</text>
+</svg>
